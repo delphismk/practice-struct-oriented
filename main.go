@@ -22,7 +22,7 @@ type Bird struct {
 }
 
 // --- 2. interface ---
-// Animalインターフェース、SpeakとMoveメソッドを持つ
+// Animalインターフェース、SpeakとMoveとFeedメソッドを持つ
 type Animal interface {
 	Speak() string
 	Move() string
@@ -63,6 +63,7 @@ func (d Dog) Feed(food string) error {
 }
 
 // Birdメソッド(FlyCountで状態管理したいのでポインタレシーバー)
+// この場合、*BirdがAnimalを実装、Birdは実装していない
 func (b *Bird) Speak() string {
 	return "Tweet! I'm " + b.Name
 }
